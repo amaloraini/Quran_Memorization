@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق تحفيظ القرآن الكريم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-decor"></div>
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-book-quran"></i> تطبيق تحفيظ القرآن الكريم</h1>
+            <p>اختر السورة والآيات لتبدأ رحلة الحفظ</p>
+        </header>
+
+        <main>
+            <!-- Setup Section -->
+            <section id="setup-section" class="glass-card active">
+                <div class="form-group">
+                    <label for="surah-select">اختر السورة</label>
+                    <select id="surah-select" disabled>
+                        <option value="">جاري التحميل...</option>
+                    </select>
+                </div>
+                <div class="range-group">
+                    <div class="form-group">
+                        <label for="ayah-start">من آية</label>
+                        <select id="ayah-start" disabled>
+                            <option value="">--</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ayah-end">إلى آية</label>
+                        <select id="ayah-end" disabled>
+                            <option value="">--</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="start-btn" class="primary-btn" disabled>
+                    <i class="fa-solid fa-play"></i> ابدأ الحفظ
+                </button>
+            </section>
+
+            <!-- Memorization Section -->
+            <section id="memorize-section" class="glass-card hidden">
+                <div class="controls-header">
+                    <button id="back-btn" class="icon-btn" title="عودة للإعدادات"><i class="fa-solid fa-arrow-right"></i></button>
+                    <div class="surah-title" id="current-surah-title">سورة الفاتحة</div>
+                    <div class="tools">
+                        <button id="toggle-mask-btn" class="tool-btn" title="إظهار الكل"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <div class="ayah-display" id="ayah-display">
+                    <!-- Ayahs will be injected here -->
+                </div>
+
+                <div class="memorize-controls">
+                    <p class="instruction">اضغط على الكلمة المخفية لإظهارها، أو استخدم الأزرار أدناه.</p>
+                    <div class="actions">
+                        <button id="reveal-word-btn" class="action-btn"><i class="fa-solid fa-plus"></i> إظهار كلمة</button>
+                        <button id="reveal-ayah-btn" class="action-btn"><i class="fa-solid fa-check"></i> إظهار الآية كاملة</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="overlay hidden">
+        <div class="spinner"></div>
+        <p>جاري تحميل البيانات...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
